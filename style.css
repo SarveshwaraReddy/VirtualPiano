@@ -9,9 +9,11 @@ body{
     align-items: center;
     min-height: 100vh;
     background-color: rgb(192, 221, 247);
+    padding: 10px;
 }
 .board{
-    width: 780px;
+    width: 100%;
+    max-width: 780px;
     border-radius:20px ;
     background-color: black;
     padding: 35px 40px;
@@ -21,7 +23,8 @@ body{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    
+    flex-wrap: wrap;
+    gap: 15px;
 }
 header h2{
     font-size: 1.7rem;
@@ -80,6 +83,9 @@ header .keys-checkbox span{
     display: flex;
     margin-top: 40px;
     cursor: pointer;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: center;
 }
 .piano-keys .key{
     color: rgb(126, 123, 123);
@@ -109,7 +115,6 @@ header .keys-checkbox span{
     border:1px solid #000;
 }
 .piano-keys .white.active{
-    /* background-color: #363535; */
     background:linear-gradient(#fff 96% ,#eee 4% );
 }
 .piano-keys span{
@@ -120,4 +125,155 @@ header .keys-checkbox span{
     text-align: center;
 }
 
+/* Tablet/Medium screens */
+@media screen and (max-width: 900px) {
+    .board {
+        padding: 25px 30px;
+    }
+    
+    header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .piano-keys .white {
+        width: 60px;
+        height: 200px;
+    }
+    
+    .piano-keys .black {
+        width: 38px;
+        height: 120px;
+        margin: 0 -19px 0 -19px;
+    }
+    
+    .piano-keys span {
+        font-size: 0.9rem;
+    }
+}
 
+/* Small tablets/landscape phones */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    .board {
+        padding: 20px 25px;
+    }
+    
+    header h2 {
+        font-size: 1.2rem;
+    }
+    
+    header .keys-checkbox span,
+    header .column span {
+        font-size: 1rem;
+    }
+    
+    .piano-keys {
+        margin-top: 30px;
+    }
+    
+    .piano-keys .white {
+        width: 50px;
+        height: 170px;
+    }
+    
+    .piano-keys .black {
+        width: 32px;
+        height: 100px;
+        margin: 0 -16px 0 -16px;
+    }
+    
+    .piano-keys span {
+        font-size: 0.75rem;
+        bottom: 15px;
+    }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .board {
+        padding: 15px 20px;
+        border-radius: 15px;
+    }
+    
+    header h2 {
+        font-size: 1rem;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    header .keys-checkbox span,
+    header .column span {
+        font-size: 0.9rem;
+    }
+    
+    .keys-checkbox input {
+        width: 50px;
+        height: 26px;
+    }
+    
+    .keys-checkbox input::before {
+        height: 16px;
+        width: 16px;
+    }
+    
+    .keys-checkbox input:checked::before {
+        left: 28px;
+    }
+    
+    .piano-keys {
+        margin-top: 25px;
+    }
+    
+    .piano-keys .white {
+        width: 40px;
+        height: 140px;
+    }
+    
+    .piano-keys .black {
+        width: 26px;
+        height: 80px;
+        margin: 0 -13px 0 -13px;
+    }
+    
+    .piano-keys span {
+        font-size: 0.65rem;
+        bottom: 12px;
+    }
+}
+
+/* Extra small phones */
+@media screen and (max-width: 360px) {
+    .board {
+        padding: 10px 15px;
+    }
+    
+    header h2 {
+        font-size: 0.9rem;
+    }
+    
+    .piano-keys .white {
+        width: 35px;
+        height: 120px;
+    }
+    
+    .piano-keys .black {
+        width: 22px;
+        height: 70px;
+        margin: 0 -11px 0 -11px;
+    }
+    
+    .piano-keys span {
+        font-size: 0.6rem;
+        bottom: 10px;
+    }
+}
